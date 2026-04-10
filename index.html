@@ -1,0 +1,1186 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>CV Generator Pro · DoncelProject</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2MCA2MCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnMSIgeDE9IjAlIiB5MT0iMCUiIHgyPSIxMDAlIiB5Mj0iMTAwJSI+PHN0b3Agb2Zmc2V0PSIwJSIgc3R5bGU9InN0b3AtY29sb3I6IzIxOTZGMyIvPjxzdG9wIG9mZnNldD0iMTAwJSIgc3R5bGU9InN0b3AtY29sb3I6IzAwQjhENCIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxyZWN0IHg9IjIiIHk9IjIiIHdpZHRoPSI1NiIgaGVpZ2h0PSI1NiIgcng9IjEyIiBmaWxsPSJub25lIiBzdHJva2U9InVybCgjZzEpIiBzdHJva2Utd2lkdGg9IjIuNSIvPjx0ZXh0IHg9IjMwIiB5PSIyOCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IidTZWdvZSBVSScsc3lzdGVtLXVpLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjIiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiMyMTk2RjMiPkQ8L3RleHQ+PHRleHQgeD0iMzAiIHk9IjQ4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iJ1NlZ29lIFVJJyxzeXN0ZW0tdWksc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxNCIgZm9udC13ZWlnaHQ9IjYwMCIgZmlsbD0iIzAwQjhENCI+UDwvdGV4dD48L3N2Zz4=">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0C0D12">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#0C0D12;--bg2:#13141a;--bg3:#1a1b23;--bg4:#22232d;
+  --blue:#2196F3;--cyan:#00B8D4;--white:#FFFFFF;--gray:#B0BEC5;
+  --gray2:#6b7280;--red:#ef4444;--green:#22c55e;--amber:#f59e0b;
+  --radius:12px;--radius-sm:8px;
+  --shadow:0 4px 24px rgba(0,0,0,.4);
+  --glow:0 0 20px rgba(33,150,243,.15);
+}
+html{font-size:16px;-webkit-text-size-adjust:100%}
+body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--white);min-height:100dvh;overflow-x:hidden;line-height:1.5}
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:var(--bg2)}
+::-webkit-scrollbar-thumb{background:var(--bg4);border-radius:3px}
+::-webkit-scrollbar-thumb:hover{background:var(--gray2)}
+input,textarea,select,button{font-family:inherit;font-size:inherit}
+a{color:var(--cyan);text-decoration:none}
+
+/* ===== SCREEN: LOGIN ===== */
+#loginScreen{display:flex;align-items:center;justify-content:center;min-height:100dvh;padding:24px;background:radial-gradient(ellipse at 30% 20%,rgba(33,150,243,.06) 0%,transparent 50%),radial-gradient(ellipse at 70% 80%,rgba(0,184,212,.04) 0%,transparent 50%),var(--bg)}
+.login-card{width:100%;max-width:400px;background:var(--bg2);border:1px solid rgba(255,255,255,.06);border-radius:16px;padding:40px 32px;text-align:center;box-shadow:var(--shadow);animation:fadeUp .6s ease}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.login-card img{height:48px;margin-bottom:24px}
+.login-card h1{font-size:1.5rem;font-weight:700;margin-bottom:4px}
+.login-card .subtitle{color:var(--gray);font-size:.875rem;margin-bottom:28px}
+.input-group{position:relative;margin-bottom:16px;text-align:left}
+.input-group label{display:block;font-size:.75rem;font-weight:600;color:var(--gray);text-transform:uppercase;letter-spacing:.05em;margin-bottom:6px}
+.input-group input{width:100%;padding:12px 16px;background:var(--bg);border:1px solid rgba(255,255,255,.1);border-radius:var(--radius-sm);color:var(--white);font-size:.9375rem;outline:none;transition:border-color .2s,box-shadow .2s}
+.input-group input:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(33,150,243,.15)}
+.input-group input::placeholder{color:var(--gray2)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 24px;border:none;border-radius:var(--radius-sm);font-weight:600;font-size:.9375rem;cursor:pointer;transition:all .2s;text-decoration:none}
+.btn-primary{background:linear-gradient(135deg,var(--blue),var(--cyan));color:var(--white);width:100%}
+.btn-primary:hover{filter:brightness(1.1);box-shadow:var(--glow)}
+.btn-primary:disabled{opacity:.5;cursor:not-allowed;filter:none;box-shadow:none}
+.btn-secondary{background:var(--bg3);color:var(--white);border:1px solid rgba(255,255,255,.1)}
+.btn-secondary:hover{background:var(--bg4);border-color:rgba(255,255,255,.2)}
+.btn-sm{padding:8px 16px;font-size:.8125rem}
+.btn-danger{background:rgba(239,68,68,.15);color:var(--red);border:1px solid rgba(239,68,68,.2)}
+.btn-danger:hover{background:rgba(239,68,68,.25)}
+.btn-icon{width:36px;height:36px;padding:0;border-radius:var(--radius-sm);background:var(--bg3);border:1px solid rgba(255,255,255,.08);color:var(--gray);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;transition:all .2s}
+.btn-icon:hover{background:var(--bg4);color:var(--white)}
+.login-error{color:var(--red);font-size:.8125rem;margin-top:8px;min-height:20px}
+
+/* ===== SCREEN: APP ===== */
+#appScreen{display:none;min-height:100dvh;flex-direction:column}
+.app-header{background:var(--bg2);border-bottom:1px solid rgba(255,255,255,.06);padding:12px 24px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.app-header img{height:36px}
+.header-right{display:flex;align-items:center;gap:12px}
+.api-indicator{display:flex;align-items:center;gap:6px;font-size:.75rem;color:var(--gray2);padding:6px 12px;background:var(--bg);border-radius:20px;border:1px solid rgba(255,255,255,.06)}
+.api-dot{width:6px;height:6px;border-radius:50%;background:var(--red)}
+.api-dot.active{background:var(--green);box-shadow:0 0 8px rgba(34,197,94,.4)}
+
+.app-main{flex:1;max-width:1200px;width:100%;margin:0 auto;padding:24px}
+.app-footer{text-align:center;padding:16px 24px;font-size:.75rem;color:var(--gray2);border-top:1px solid rgba(255,255,255,.06);background:var(--bg2)}
+
+/* ===== TABS ===== */
+.tabs{display:flex;gap:4px;background:var(--bg2);border-radius:var(--radius);padding:4px;margin-bottom:24px;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.tab{padding:10px 20px;border-radius:var(--radius-sm);font-size:.8125rem;font-weight:500;color:var(--gray);background:transparent;border:none;cursor:pointer;white-space:nowrap;transition:all .2s}
+.tab.active{background:var(--bg4);color:var(--white)}
+.tab:hover:not(.active){color:var(--white)}
+.tab-panel{display:none;animation:fadeUp .3s ease}
+.tab-panel.active{display:block}
+
+/* ===== CARDS ===== */
+.card{background:var(--bg2);border:1px solid rgba(255,255,255,.06);border-radius:var(--radius);padding:24px;margin-bottom:16px}
+.card-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+.card-title{font-size:1rem;font-weight:600;display:flex;align-items:center;gap:8px}
+.card-title svg{width:18px;height:18px;color:var(--cyan)}
+
+/* ===== FORM ===== */
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:640px){.form-grid{grid-template-columns:1fr}}
+.form-full{grid-column:1/-1}
+.field{margin-bottom:0}
+.field label{display:block;font-size:.75rem;font-weight:600;color:var(--gray);text-transform:uppercase;letter-spacing:.05em;margin-bottom:6px}
+.field input,.field textarea,.field select{width:100%;padding:10px 14px;background:var(--bg);border:1px solid rgba(255,255,255,.1);border-radius:var(--radius-sm);color:var(--white);font-size:.875rem;outline:none;transition:border-color .2s}
+.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--blue)}
+.field textarea{resize:vertical;min-height:80px}
+.field select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='%23B0BEC5' viewBox='0 0 16 16'%3E%3Cpath d='M8 11L3 6h10z'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;padding-right:32px}
+.field select option{background:var(--bg2);color:var(--white)}
+
+/* ===== SECTIONS LIST ===== */
+.section-list{display:flex;flex-direction:column;gap:8px}
+.section-item{display:flex;align-items:start;gap:12px;padding:12px 16px;background:var(--bg);border-radius:var(--radius-sm);border:1px solid rgba(255,255,255,.06)}
+.section-item .section-content{flex:1;min-width:0}
+.section-item .section-title{font-weight:600;font-size:.875rem;margin-bottom:2px}
+.section-item .section-meta{font-size:.75rem;color:var(--gray2)}
+.section-item .section-desc{font-size:.8125rem;color:var(--gray);margin-top:4px;white-space:pre-wrap;word-break:break-word}
+.section-actions{display:flex;gap:4px;flex-shrink:0}
+
+/* ===== UPLOAD ZONE ===== */
+.upload-zone{border:2px dashed rgba(255,255,255,.12);border-radius:var(--radius);padding:32px;text-align:center;cursor:pointer;transition:all .2s;position:relative}
+.upload-zone:hover,.upload-zone.dragover{border-color:var(--blue);background:rgba(33,150,243,.04)}
+.upload-zone svg{width:40px;height:40px;color:var(--gray2);margin-bottom:8px}
+.upload-zone p{color:var(--gray);font-size:.875rem}
+.upload-zone .formats{font-size:.75rem;color:var(--gray2);margin-top:4px}
+.upload-zone input{position:absolute;inset:0;opacity:0;cursor:pointer}
+
+/* ===== PHOTO ===== */
+.photo-upload{display:flex;align-items:center;gap:16px;margin-bottom:16px}
+.photo-preview{width:80px;height:100px;border-radius:var(--radius-sm);background:var(--bg);border:1px solid rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0}
+.photo-preview img{width:100%;height:100%;object-fit:cover}
+.photo-preview svg{width:32px;height:32px;color:var(--gray2)}
+
+/* ===== TEMPLATE PICKER ===== */
+.templates-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px}
+.template-card{background:var(--bg);border:2px solid rgba(255,255,255,.06);border-radius:var(--radius);padding:16px;cursor:pointer;transition:all .2s;text-align:center}
+.template-card:hover{border-color:rgba(33,150,243,.3)}
+.template-card.selected{border-color:var(--blue);box-shadow:var(--glow)}
+.template-preview{height:160px;background:var(--bg2);border-radius:var(--radius-sm);margin-bottom:12px;overflow:hidden;display:flex;align-items:center;justify-content:center;position:relative}
+.template-name{font-weight:600;font-size:.875rem;margin-bottom:2px}
+.template-desc{font-size:.75rem;color:var(--gray2)}
+.template-badge{position:absolute;top:8px;right:8px;background:var(--blue);color:white;font-size:.625rem;font-weight:700;padding:2px 8px;border-radius:10px;text-transform:uppercase}
+
+/* ===== PREVIEW ===== */
+.preview-frame{background:white;border-radius:var(--radius-sm);min-height:400px;padding:32px;color:#1a1a1a;font-family:'Inter',sans-serif;max-height:70vh;overflow-y:auto;position:relative}
+.preview-actions{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
+
+/* ===== API CONFIG MODAL ===== */
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:200;align-items:center;justify-content:center;padding:24px;backdrop-filter:blur(4px)}
+.modal-overlay.show{display:flex}
+.modal{background:var(--bg2);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:28px;max-width:480px;width:100%;box-shadow:var(--shadow);animation:fadeUp .3s ease}
+.modal h2{font-size:1.125rem;font-weight:700;margin-bottom:4px}
+.modal .modal-subtitle{color:var(--gray);font-size:.8125rem;margin-bottom:20px}
+.modal-footer{display:flex;justify-content:flex-end;gap:8px;margin-top:20px}
+
+/* ===== STATUS & PROGRESS ===== */
+.status-bar{display:flex;align-items:center;gap:8px;padding:12px 16px;border-radius:var(--radius-sm);font-size:.8125rem;margin-bottom:16px}
+.status-info{background:rgba(33,150,243,.1);border:1px solid rgba(33,150,243,.2);color:var(--blue)}
+.status-success{background:rgba(34,197,94,.1);border:1px solid rgba(34,197,94,.2);color:var(--green)}
+.status-error{background:rgba(239,68,68,.1);border:1px solid rgba(239,68,68,.2);color:var(--red)}
+.status-warning{background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.2);color:var(--amber)}
+.spinner{width:16px;height:16px;border:2px solid transparent;border-top-color:currentColor;border-radius:50%;animation:spin .6s linear infinite;flex-shrink:0}
+@keyframes spin{to{transform:rotate(360deg)}}
+.progress-bar{width:100%;height:4px;background:var(--bg);border-radius:2px;overflow:hidden;margin-top:8px}
+.progress-bar-fill{height:100%;background:linear-gradient(90deg,var(--blue),var(--cyan));border-radius:2px;transition:width .3s ease;width:0%}
+
+/* ===== CHIPS ===== */
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{display:inline-flex;align-items:center;gap:4px;padding:4px 10px;background:rgba(33,150,243,.1);border:1px solid rgba(33,150,243,.15);border-radius:20px;font-size:.75rem;color:var(--blue)}
+.chip button{background:none;border:none;color:inherit;cursor:pointer;padding:0;line-height:1;font-size:.875rem}
+
+/* ===== TOAST ===== */
+.toast-container{position:fixed;bottom:24px;right:24px;z-index:300;display:flex;flex-direction:column;gap:8px}
+.toast{padding:12px 20px;border-radius:var(--radius-sm);font-size:.8125rem;font-weight:500;box-shadow:var(--shadow);animation:fadeUp .3s ease;display:flex;align-items:center;gap:8px;max-width:360px}
+.toast-success{background:var(--bg2);border:1px solid rgba(34,197,94,.3);color:var(--green)}
+.toast-error{background:var(--bg2);border:1px solid rgba(239,68,68,.3);color:var(--red)}
+.toast-info{background:var(--bg2);border:1px solid rgba(33,150,243,.3);color:var(--blue)}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:768px){
+  .app-main{padding:16px}
+  .card{padding:16px}
+  .login-card{padding:28px 20px}
+  .form-grid{grid-template-columns:1fr}
+  .templates-grid{grid-template-columns:1fr 1fr}
+  .preview-frame{padding:20px}
+  .app-header{padding:10px 16px}
+  .tabs{padding:3px}
+  .tab{padding:8px 14px;font-size:.75rem}
+}
+@media(max-width:480px){
+  .templates-grid{grid-template-columns:1fr}
+}
+
+/* ===== PRINT HIDDEN ===== */
+@media print{body>*:not(.preview-frame){display:none!important}}
+</style>
+</head>
+<body>
+
+<!-- ==================== LOGIN SCREEN ==================== -->
+<div id="loginScreen">
+  <div class="login-card">
+    <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyODAgNjAiPgogIDxkZWZzPgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJnMSIgeDE9IjAlIiB5MT0iMCUiIHgyPSIxMDAlIiB5Mj0iMTAwJSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0eWxlPSJzdG9wLWNvbG9yOiMyMTk2RjMiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxMDAlIiBzdHlsZT0ic3RvcC1jb2xvcjojMDBCOEQ0Ii8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogIDwvZGVmcz4KICA8cmVjdCB4PSIyIiB5PSIyIiB3aWR0aD0iNTYiIGhlaWdodD0iNTYiIHJ4PSIxMiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ1cmwoI2cxKSIgc3Ryb2tlLXdpZHRoPSIyLjUiLz4KICA8dGV4dCB4PSIzMCIgeT0iMjgiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSInU2Vnb2UgVUknLHN5c3RlbS11aSxzYW5zLXNlcmlmIiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMjE5NkYzIj5EPC90ZXh0PgogIDx0ZXh0IHg9IjMwIiB5PSI0OCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IidTZWdvZSBVSScsc3lzdGVtLXVpLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTQiIGZvbnQtd2VpZ2h0PSI2MDAiIGZpbGw9IiMwMEI4RDQiPlA8L3RleHQ+CiAgPHRleHQgeD0iNzIiIHk9IjMwIiBmb250LWZhbWlseT0iJ1NlZ29lIFVJJyxzeXN0ZW0tdWksc2Fucy1zZXJpZiIgZm9udC1zaXplPSIyMCIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iI0ZGRkZGRiI+RG9uY2VsPC90ZXh0PgogIDx0ZXh0IHg9IjcyIiB5PSI0OCIgZm9udC1mYW1pbHk9IidTZWdvZSBVSScsc3lzdGVtLXVpLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTYiIGZvbnQtd2VpZ2h0PSIzMDAiIGZpbGw9IiMwMEI4RDQiPlByb2plY3Q8L3RleHQ+Cjwvc3ZnPgo=" alt="DoncelProject">
+    <h1>CV Generator Pro</h1>
+    <p class="subtitle">Generador inteligente de Curriculum Vitae</p>
+    <div class="input-group">
+      <label>Clave de acceso</label>
+      <input type="password" id="loginPassword" placeholder="Introduce la contraseña" autocomplete="off">
+    </div>
+    <div class="login-error" id="loginError"></div>
+    <button class="btn btn-primary" onclick="attemptLogin()" id="loginBtn">
+      <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M15 3h4a2 2 0 012 2v14a2 2 0 01-2 2h-4M10 17l5-5-5-5M15 12H3"/></svg>
+      Acceder
+    </button>
+  </div>
+</div>
+
+<!-- ==================== APP SCREEN ==================== -->
+<div id="appScreen">
+  <!-- HEADER -->
+  <header class="app-header">
+    <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyODAgNjAiPgogIDxkZWZzPgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJnMSIgeDE9IjAlIiB5MT0iMCUiIHgyPSIxMDAlIiB5Mj0iMTAwJSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0eWxlPSJzdG9wLWNvbG9yOiMyMTk2RjMiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxMDAlIiBzdHlsZT0ic3RvcC1jb2xvcjojMDBCOEQ0Ii8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogIDwvZGVmcz4KICA8cmVjdCB4PSIyIiB5PSIyIiB3aWR0aD0iNTYiIGhlaWdodD0iNTYiIHJ4PSIxMiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ1cmwoI2cxKSIgc3Ryb2tlLXdpZHRoPSIyLjUiLz4KICA8dGV4dCB4PSIzMCIgeT0iMjgiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSInU2Vnb2UgVUknLHN5c3RlbS11aSxzYW5zLXNlcmlmIiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMjE5NkYzIj5EPC90ZXh0PgogIDx0ZXh0IHg9IjMwIiB5PSI0OCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IidTZWdvZSBVSScsc3lzdGVtLXVpLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTQiIGZvbnQtd2VpZ2h0PSI2MDAiIGZpbGw9IiMwMEI4RDQiPlA8L3RleHQ+CiAgPHRleHQgeD0iNzIiIHk9IjMwIiBmb250LWZhbWlseT0iJ1NlZ29lIFVJJyxzeXN0ZW0tdWksc2Fucy1zZXJpZiIgZm9udC1zaXplPSIyMCIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iI0ZGRkZGRiI+RG9uY2VsPC90ZXh0PgogIDx0ZXh0IHg9IjcyIiB5PSI0OCIgZm9udC1mYW1pbHk9IidTZWdvZSBVSScsc3lzdGVtLXVpLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTYiIGZvbnQtd2VpZ2h0PSIzMDAiIGZpbGw9IiMwMEI4RDQiPlByb2plY3Q8L3RleHQ+Cjwvc3ZnPgo=" alt="DoncelProject" style="height:32px">
+    <div class="header-right">
+      <div class="api-indicator" id="apiIndicator" title="API Key no configurada">
+        <span class="api-dot" id="apiDot"></span>
+        <span id="apiStatusText">API no configurada</span>
+      </div>
+      <button class="btn-icon" onclick="showApiModal()" title="Configurar API Key">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12.22 2h-.44a2 2 0 00-2 2v.18a2 2 0 01-1 1.73l-.43.25a2 2 0 01-2 0l-.15-.08a2 2 0 00-2.73.73l-.22.38a2 2 0 00.73 2.73l.15.1a2 2 0 011 1.72v.51a2 2 0 01-1 1.74l-.15.09a2 2 0 00-.73 2.73l.22.38a2 2 0 002.73.73l.15-.08a2 2 0 012 0l.43.25a2 2 0 011 1.73V20a2 2 0 002 2h.44a2 2 0 002-2v-.18a2 2 0 011-1.73l.43-.25a2 2 0 012 0l.15.08a2 2 0 002.73-.73l.22-.39a2 2 0 00-.73-2.73l-.15-.08a2 2 0 01-1-1.74v-.5a2 2 0 011-1.74l.15-.09a2 2 0 00.73-2.73l-.22-.38a2 2 0 00-2.73-.73l-.15.08a2 2 0 01-2 0l-.43-.25a2 2 0 01-1-1.73V4a2 2 0 00-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
+      </button>
+      <button class="btn-icon" onclick="logout()" title="Cerrar sesión">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- MAIN -->
+  <main class="app-main">
+    <!-- TABS -->
+    <div class="tabs" id="mainTabs">
+      <button class="tab active" data-tab="personal" onclick="switchTab('personal')">
+        <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" style="vertical-align:-2px;margin-right:4px"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        Datos personales
+      </button>
+      <button class="tab" data-tab="documents" onclick="switchTab('documents')">
+        <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" style="vertical-align:-2px;margin-right:4px"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg>
+        Documentos
+      </button>
+      <button class="tab" data-tab="sections" onclick="switchTab('sections')">
+        <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" style="vertical-align:-2px;margin-right:4px"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>
+        Secciones CV
+      </button>
+      <button class="tab" data-tab="template" onclick="switchTab('template')">
+        <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" style="vertical-align:-2px;margin-right:4px"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+        Plantilla
+      </button>
+      <button class="tab" data-tab="preview" onclick="switchTab('preview')">
+        <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" style="vertical-align:-2px;margin-right:4px"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+        Vista previa
+      </button>
+    </div>
+
+    <!-- TAB: DATOS PERSONALES -->
+    <div class="tab-panel active" id="tab-personal">
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            Información personal
+          </span>
+        </div>
+        <div class="photo-upload">
+          <div class="photo-preview" id="photoPreview">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          </div>
+          <div>
+            <button class="btn btn-secondary btn-sm" onclick="document.getElementById('photoInput').click()">Subir foto</button>
+            <button class="btn btn-sm" style="color:var(--gray2)" onclick="removePhoto()" id="removePhotoBtn" hidden>Eliminar</button>
+            <input type="file" id="photoInput" accept="image/*" hidden onchange="handlePhoto(this)">
+            <p style="font-size:.75rem;color:var(--gray2);margin-top:4px">Opcional · JPG/PNG · Máx. 2MB</p>
+          </div>
+        </div>
+        <div class="form-grid">
+          <div class="field"><label>Nombre completo</label><input type="text" id="cvName" placeholder="Dr. Juan García López"></div>
+          <div class="field"><label>Especialidad / Cargo</label><input type="text" id="cvTitle" placeholder="Médico Especialista en Cardiología"></div>
+          <div class="field"><label>Email</label><input type="email" id="cvEmail" placeholder="juan.garcia@hospital.es"></div>
+          <div class="field"><label>Teléfono</label><input type="tel" id="cvPhone" placeholder="+34 600 000 000"></div>
+          <div class="field"><label>Dirección</label><input type="text" id="cvAddress" placeholder="Sevilla, España"></div>
+          <div class="field"><label>Nº Colegiado</label><input type="text" id="cvLicense" placeholder="41/00XXXX"></div>
+          <div class="field"><label>ORCID</label><input type="text" id="cvOrcid" placeholder="0000-0000-0000-0000"></div>
+          <div class="field"><label>LinkedIn / Web</label><input type="url" id="cvLinkedin" placeholder="https://linkedin.com/in/..."></div>
+          <div class="field form-full"><label>Perfil profesional (resumen)</label><textarea id="cvSummary" rows="3" placeholder="Breve resumen de su trayectoria y competencias principales..."></textarea></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB: DOCUMENTOS -->
+    <div class="tab-panel" id="tab-documents">
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg>
+            Subir documentos fuente
+          </span>
+        </div>
+        <p style="font-size:.8125rem;color:var(--gray);margin-bottom:16px">Sube documentos con tu información profesional. La IA extraerá y organizará los datos automáticamente.</p>
+        <div class="upload-zone" id="docUploadZone">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          <p>Arrastra archivos aquí o haz clic para seleccionar</p>
+          <p class="formats">PDF, DOC, DOCX, TXT, RTF · Máx. 10MB por archivo</p>
+          <input type="file" id="docFileInput" multiple accept=".pdf,.doc,.docx,.txt,.rtf,.odt">
+        </div>
+        <div id="uploadedFiles" style="margin-top:16px"></div>
+        <div id="extractionStatus" style="margin-top:16px"></div>
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22 6 12 13 2 6"/></svg>
+            Actualizar CV existente
+          </span>
+        </div>
+        <p style="font-size:.8125rem;color:var(--gray);margin-bottom:16px">Sube nuevos documentos para añadir información a un CV ya creado.</p>
+        <div class="upload-zone" id="updateUploadZone">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          <p>Nuevos certificados, publicaciones, etc.</p>
+          <p class="formats">Se añadirán a las secciones existentes</p>
+          <input type="file" id="updateFileInput" multiple accept=".pdf,.doc,.docx,.txt,.rtf,.odt">
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB: SECCIONES CV -->
+    <div class="tab-panel" id="tab-sections">
+      <div id="sectionsContainer"></div>
+      <button class="btn btn-secondary" onclick="addSectionManual()" style="margin-top:16px">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        Añadir sección manual
+      </button>
+    </div>
+
+    <!-- TAB: PLANTILLA -->
+    <div class="tab-panel" id="tab-template">
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+            Elige una plantilla
+          </span>
+        </div>
+        <div class="templates-grid" id="templatesGrid"></div>
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">Opciones de formato</span>
+        </div>
+        <div class="form-grid">
+          <div class="field">
+            <label>Color principal</label>
+            <input type="color" id="templateColor" value="#2196F3" style="height:40px;padding:4px">
+          </div>
+          <div class="field">
+            <label>Idioma del CV</label>
+            <select id="cvLanguage">
+              <option value="es">Español</option>
+              <option value="en">English</option>
+              <option value="fr">Français</option>
+              <option value="pt">Português</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Tamaño de letra</label>
+            <select id="fontSize">
+              <option value="small">Pequeño (10pt)</option>
+              <option value="medium" selected>Mediano (11pt)</option>
+              <option value="large">Grande (12pt)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Incluir foto</label>
+            <select id="includePhoto">
+              <option value="yes">Sí</option>
+              <option value="no">No</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB: VISTA PREVIA -->
+    <div class="tab-panel" id="tab-preview">
+      <div class="card" style="padding:0;overflow:hidden">
+        <div style="padding:16px 24px;border-bottom:1px solid rgba(255,255,255,.06);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px">
+          <span class="card-title" style="margin:0">Vista previa del CV</span>
+          <div class="preview-actions" style="margin:0">
+            <button class="btn btn-primary btn-sm" onclick="generatePDF()" id="btnPDF">
+              <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6"/></svg>
+              Exportar PDF
+            </button>
+            <button class="btn btn-secondary btn-sm" onclick="generateODT()" id="btnODT">
+              <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6"/></svg>
+              Exportar LibreOffice
+            </button>
+            <button class="btn btn-secondary btn-sm" onclick="renderPreview()">
+              <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+              Actualizar
+            </button>
+          </div>
+        </div>
+        <div class="preview-frame" id="previewFrame">
+          <div style="text-align:center;padding:60px 20px;color:#999">
+            <svg width="48" height="48" fill="none" stroke="#ccc" stroke-width="1.5" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6"/></svg>
+            <p style="margin-top:12px;font-size:.9375rem">Completa tus datos y selecciona una plantilla para ver la vista previa</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="app-footer">
+    Desarrollado por DoncelProject · <a href="mailto:doncel.project@gmail.com">doncel.project@gmail.com</a>
+  </footer>
+</div>
+
+<!-- ==================== API MODAL ==================== -->
+<div class="modal-overlay" id="apiModal">
+  <div class="modal">
+    <h2>Configurar API Key</h2>
+    <p class="modal-subtitle">Introduce tu API Key de Anthropic para habilitar la extracción inteligente de datos con IA.</p>
+    <div class="field">
+      <label>API Key</label>
+      <input type="password" id="apiKeyInput" placeholder="sk-ant-api03-..." style="font-family:'JetBrains Mono',monospace;font-size:.8125rem">
+    </div>
+    <div id="apiKeyError" style="color:var(--red);font-size:.75rem;margin-top:4px;min-height:18px"></div>
+    <div class="status-bar status-warning" style="margin-top:12px">
+      <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+      La key se almacena solo en sesión y nunca se envía a terceros.
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary btn-sm" onclick="closeApiModal()">Cancelar</button>
+      <button class="btn btn-primary btn-sm" onclick="saveApiKey()" style="width:auto">Guardar</button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== ADD SECTION MODAL ==================== -->
+<div class="modal-overlay" id="sectionModal">
+  <div class="modal">
+    <h2 id="sectionModalTitle">Añadir sección</h2>
+    <div class="field" style="margin-bottom:12px">
+      <label>Tipo de sección</label>
+      <select id="sectionType">
+        <option value="education">Formación académica</option>
+        <option value="experience">Experiencia profesional</option>
+        <option value="research">Investigación / Publicaciones</option>
+        <option value="training">Formación continuada</option>
+        <option value="teaching">Docencia</option>
+        <option value="congresses">Congresos / Ponencias</option>
+        <option value="certifications">Certificaciones</option>
+        <option value="skills">Competencias / Idiomas</option>
+        <option value="awards">Premios / Reconocimientos</option>
+        <option value="societies">Sociedades científicas</option>
+        <option value="projects">Proyectos</option>
+        <option value="other">Otra</option>
+      </select>
+    </div>
+    <div class="field" style="margin-bottom:12px">
+      <label>Título</label>
+      <input type="text" id="sectionItemTitle" placeholder="Ej: Licenciatura en Medicina">
+    </div>
+    <div class="field" style="margin-bottom:12px">
+      <label>Institución / Lugar</label>
+      <input type="text" id="sectionItemPlace" placeholder="Ej: Universidad de Sevilla">
+    </div>
+    <div class="form-grid" style="margin-bottom:12px">
+      <div class="field"><label>Fecha inicio</label><input type="text" id="sectionItemDateStart" placeholder="2015"></div>
+      <div class="field"><label>Fecha fin</label><input type="text" id="sectionItemDateEnd" placeholder="2021 o Actual"></div>
+    </div>
+    <div class="field" style="margin-bottom:12px">
+      <label>Descripción</label>
+      <textarea id="sectionItemDesc" rows="3" placeholder="Detalles adicionales..."></textarea>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary btn-sm" onclick="closeSectionModal()">Cancelar</button>
+      <button class="btn btn-primary btn-sm" onclick="saveSectionItem()" style="width:auto" id="saveSectionBtn">Añadir</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST CONTAINER -->
+<div class="toast-container" id="toastContainer"></div>
+
+<!-- ==================== JAVASCRIPT ==================== -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.2/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script>
+// ==================== STATE ====================
+const APP_PASSWORD_HASH = '5e884898da28047151d0e56f8dc6292773603d0d6aabbdd62a11ef721d1542d8'; // sha256 of molinero26
+let apiKey = null;
+let photoData = null;
+let cvSections = [];
+let selectedTemplate = 'professional';
+let editingIndex = -1;
+
+// ==================== AUTH ====================
+async function hashPassword(pw) {
+  const enc = new TextEncoder().encode(pw);
+  const buf = await crypto.subtle.digest('SHA-256', enc);
+  return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+}
+
+async function attemptLogin() {
+  const pw = document.getElementById('loginPassword').value.trim();
+  if (!pw) { document.getElementById('loginError').textContent = 'Introduce la contraseña'; return; }
+  const hash = await hashPassword(pw);
+  if (hash === APP_PASSWORD_HASH) {
+    sessionStorage.setItem('cv_auth', '1');
+    showApp();
+  } else {
+    document.getElementById('loginError').textContent = 'Contraseña incorrecta';
+    document.getElementById('loginPassword').value = '';
+  }
+}
+
+document.getElementById('loginPassword').addEventListener('keydown', e => { if (e.key === 'Enter') attemptLogin(); });
+
+function showApp() {
+  document.getElementById('loginScreen').style.display = 'none';
+  document.getElementById('appScreen').style.display = 'flex';
+  initApp();
+}
+
+function logout() {
+  sessionStorage.clear();
+  apiKey = null;
+  location.reload();
+}
+
+// ==================== INIT ====================
+function initApp() {
+  // Restore saved data
+  const saved = localStorage.getItem('cv_data');
+  if (saved) {
+    try {
+      const d = JSON.parse(saved);
+      if (d.personal) {
+        Object.keys(d.personal).forEach(k => { const el = document.getElementById(k); if (el) el.value = d.personal[k]; });
+      }
+      if (d.sections) cvSections = d.sections;
+      if (d.template) selectedTemplate = d.template;
+      if (d.photoData) { photoData = d.photoData; showPhotoPreview(); }
+    } catch(e) {}
+  }
+  renderSections();
+  renderTemplates();
+  updateApiIndicator();
+}
+
+function saveData() {
+  const personal = {};
+  ['cvName','cvTitle','cvEmail','cvPhone','cvAddress','cvLicense','cvOrcid','cvLinkedin','cvSummary'].forEach(id => {
+    personal[id] = document.getElementById(id).value;
+  });
+  localStorage.setItem('cv_data', JSON.stringify({ personal, sections: cvSections, template: selectedTemplate, photoData }));
+}
+
+// Auto-save on input
+document.querySelectorAll('#tab-personal input, #tab-personal textarea').forEach(el => {
+  el.addEventListener('input', debounce(saveData, 500));
+});
+
+function debounce(fn, ms) { let t; return (...a) => { clearTimeout(t); t = setTimeout(() => fn(...a), ms); }; }
+
+// ==================== TABS ====================
+function switchTab(tab) {
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.querySelector(`[data-tab="${tab}"]`).classList.add('active');
+  document.getElementById(`tab-${tab}`).classList.add('active');
+  if (tab === 'preview') renderPreview();
+}
+
+// ==================== PHOTO ====================
+function handlePhoto(input) {
+  const file = input.files[0];
+  if (!file) return;
+  if (file.size > 2 * 1024 * 1024) { showToast('La imagen no debe superar 2MB', 'error'); return; }
+  const reader = new FileReader();
+  reader.onload = e => { photoData = e.target.result; showPhotoPreview(); saveData(); showToast('Foto añadida', 'success'); };
+  reader.readAsDataURL(file);
+}
+
+function showPhotoPreview() {
+  const el = document.getElementById('photoPreview');
+  el.innerHTML = `<img src="${photoData}" alt="Foto">`;
+  document.getElementById('removePhotoBtn').hidden = false;
+}
+
+function removePhoto() {
+  photoData = null;
+  document.getElementById('photoPreview').innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>';
+  document.getElementById('removePhotoBtn').hidden = true;
+  document.getElementById('photoInput').value = '';
+  saveData();
+}
+
+// ==================== API KEY ====================
+function showApiModal() { document.getElementById('apiModal').classList.add('show'); document.getElementById('apiKeyInput').focus(); }
+function closeApiModal() { document.getElementById('apiModal').classList.remove('show'); document.getElementById('apiKeyError').textContent = ''; }
+
+function saveApiKey() {
+  const key = document.getElementById('apiKeyInput').value.trim();
+  if (!key) { document.getElementById('apiKeyError').textContent = 'Introduce una API Key'; return; }
+  if (!key.startsWith('sk-ant-')) {
+    document.getElementById('apiKeyError').textContent = 'Formato inválido. La key debe empezar por sk-ant-';
+    return;
+  }
+  apiKey = key;
+  sessionStorage.setItem('cv_apikey', key);
+  updateApiIndicator();
+  closeApiModal();
+  showToast('API Key configurada correctamente', 'success');
+}
+
+function getApiKey() {
+  if (apiKey) return apiKey;
+  const stored = sessionStorage.getItem('cv_apikey');
+  if (stored) { apiKey = stored; return apiKey; }
+  return null;
+}
+
+function updateApiIndicator() {
+  const key = getApiKey();
+  const dot = document.getElementById('apiDot');
+  const text = document.getElementById('apiStatusText');
+  if (key) {
+    dot.classList.add('active');
+    text.textContent = 'API activa';
+    document.getElementById('apiIndicator').title = 'API Key configurada';
+  } else {
+    dot.classList.remove('active');
+    text.textContent = 'API no configurada';
+    document.getElementById('apiIndicator').title = 'Haz clic en ⚙ para configurar';
+  }
+}
+
+// ==================== DOCUMENT UPLOAD ====================
+const docUploadZone = document.getElementById('docUploadZone');
+const docFileInput = document.getElementById('docFileInput');
+
+['dragenter','dragover'].forEach(e => docUploadZone.addEventListener(e, ev => { ev.preventDefault(); docUploadZone.classList.add('dragover'); }));
+['dragleave','drop'].forEach(e => docUploadZone.addEventListener(e, ev => { ev.preventDefault(); docUploadZone.classList.remove('dragover'); }));
+docUploadZone.addEventListener('drop', ev => { docFileInput.files = ev.dataTransfer.files; handleDocUpload(docFileInput.files); });
+docFileInput.addEventListener('change', () => handleDocUpload(docFileInput.files));
+
+// Update upload zone
+const updateUploadZone = document.getElementById('updateUploadZone');
+const updateFileInput = document.getElementById('updateFileInput');
+['dragenter','dragover'].forEach(e => updateUploadZone.addEventListener(e, ev => { ev.preventDefault(); updateUploadZone.classList.add('dragover'); }));
+['dragleave','drop'].forEach(e => updateUploadZone.addEventListener(e, ev => { ev.preventDefault(); updateUploadZone.classList.remove('dragover'); }));
+updateUploadZone.addEventListener('drop', ev => { updateFileInput.files = ev.dataTransfer.files; handleDocUpload(updateFileInput.files, true); });
+updateFileInput.addEventListener('change', () => handleDocUpload(updateFileInput.files, true));
+
+async function handleDocUpload(files, isUpdate = false) {
+  if (!files || files.length === 0) return;
+  const key = getApiKey();
+  if (!key) {
+    showToast('Configura tu API Key primero (icono ⚙)', 'error');
+    showApiModal();
+    return;
+  }
+
+  const statusEl = document.getElementById('extractionStatus');
+  const filesEl = document.getElementById('uploadedFiles');
+  
+  // Show file chips
+  let chips = '';
+  for (const f of files) {
+    chips += `<div class="chip"><svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/></svg>${f.name}</div>`;
+  }
+  filesEl.innerHTML = `<div class="chips">${chips}</div>`;
+
+  statusEl.innerHTML = `<div class="status-bar status-info"><div class="spinner"></div> Extrayendo texto de los documentos...</div>`;
+
+  // Read all files as text
+  let allText = '';
+  for (const file of files) {
+    try {
+      const text = await readFileAsText(file);
+      allText += `\n\n--- DOCUMENTO: ${file.name} ---\n${text}`;
+    } catch(e) {
+      allText += `\n\n--- DOCUMENTO: ${file.name} ---\n[No se pudo leer el contenido de este archivo]`;
+    }
+  }
+
+  if (!allText.trim() || allText.length < 20) {
+    statusEl.innerHTML = `<div class="status-bar status-error">No se pudo extraer texto útil. Intenta con archivos .txt o .pdf con texto seleccionable.</div>`;
+    return;
+  }
+
+  statusEl.innerHTML = `<div class="status-bar status-info"><div class="spinner"></div> Analizando contenido con IA... Esto puede tardar unos segundos.</div>`;
+
+  try {
+    const sections = await extractWithAI(allText, isUpdate);
+    if (sections && sections.length > 0) {
+      if (isUpdate) {
+        sections.forEach(s => {
+          const existing = cvSections.findIndex(cs => cs.type === s.type && cs.title === s.title);
+          if (existing === -1) cvSections.push(s);
+        });
+      } else {
+        cvSections = cvSections.concat(sections);
+      }
+      renderSections();
+      saveData();
+      statusEl.innerHTML = `<div class="status-bar status-success"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg> Se extrajeron ${sections.length} elementos. Revisa la pestaña "Secciones CV".</div>`;
+      showToast(`${sections.length} elementos extraídos`, 'success');
+    } else {
+      statusEl.innerHTML = `<div class="status-bar status-warning">No se encontraron datos estructurados. Intenta añadirlos manualmente.</div>`;
+    }
+  } catch(err) {
+    statusEl.innerHTML = `<div class="status-bar status-error">Error: ${err.message}</div>`;
+  }
+}
+
+function readFileAsText(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = e => resolve(e.target.result);
+    reader.onerror = () => reject(new Error('Error leyendo archivo'));
+    if (file.type === 'application/pdf') {
+      // For PDFs, read as arraybuffer then extract basic text
+      const r2 = new FileReader();
+      r2.onload = e => {
+        try {
+          const bytes = new Uint8Array(e.target.result);
+          let text = '';
+          // Extract readable strings from PDF binary
+          let current = '';
+          for (let i = 0; i < bytes.length; i++) {
+            const c = bytes[i];
+            if (c >= 32 && c < 127) {
+              current += String.fromCharCode(c);
+            } else if (current.length > 4) {
+              text += current + ' ';
+              current = '';
+            } else {
+              current = '';
+            }
+          }
+          // Clean up common PDF artifacts
+          text = text.replace(/\s+/g, ' ').replace(/\\[nrt]/g, ' ');
+          resolve(text);
+        } catch(e2) { reject(e2); }
+      };
+      r2.onerror = () => reject(new Error('Error leyendo PDF'));
+      r2.readAsArrayBuffer(file);
+    } else {
+      reader.readAsText(file);
+    }
+  });
+}
+
+async function extractWithAI(text, isUpdate) {
+  const key = getApiKey();
+  if (!key) throw new Error('API Key no configurada');
+  
+  const truncated = text.substring(0, 12000);
+  
+  const systemPrompt = `Eres un experto en extracción de datos curriculares para profesionales sanitarios e investigadores.
+Analiza el texto proporcionado y extrae la información profesional estructurada.
+
+DEVUELVE SOLO un array JSON válido sin backticks ni texto adicional. Cada elemento debe tener:
+- "type": uno de [education, experience, research, training, teaching, congresses, certifications, skills, awards, societies, projects, other]
+- "title": título del elemento
+- "place": institución o lugar (string vacío si no aplica)
+- "dateStart": fecha de inicio (string vacío si no hay)
+- "dateEnd": fecha fin o "Actual" (string vacío si no hay)
+- "description": descripción breve
+
+Categorías prioritarias para sanitarios: formación MIR/EIR, publicaciones indexadas (con factor de impacto si aparece), estancias, proyectos de investigación, docencia universitaria, congresos.
+
+Si no encuentras datos estructurables, devuelve un array vacío [].`;
+
+  const response = await fetch('https://api.anthropic.com/v1/messages', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'x-api-key': key, 'anthropic-dangerous-direct-browser-access': 'true' },
+    body: JSON.stringify({
+      model: 'claude-sonnet-4-20250514',
+      max_tokens: 4000,
+      system: systemPrompt,
+      messages: [{ role: 'user', content: `Extrae los datos curriculares del siguiente texto:\n\n${truncated}` }]
+    })
+  });
+
+  if (!response.ok) {
+    const err = await response.json().catch(() => ({}));
+    throw new Error(err.error?.message || `Error API: ${response.status}`);
+  }
+
+  const data = await response.json();
+  const content = data.content?.map(b => b.text || '').join('') || '';
+  
+  // Parse JSON from response
+  const cleaned = content.replace(/```json|```/g, '').trim();
+  try {
+    return JSON.parse(cleaned);
+  } catch(e) {
+    // Try to find array in response
+    const match = cleaned.match(/\[[\s\S]*\]/);
+    if (match) return JSON.parse(match[0]);
+    return [];
+  }
+}
+
+// ==================== SECTIONS ====================
+const SECTION_LABELS = {
+  education: 'Formación académica',
+  experience: 'Experiencia profesional',
+  research: 'Investigación / Publicaciones',
+  training: 'Formación continuada',
+  teaching: 'Docencia',
+  congresses: 'Congresos / Ponencias',
+  certifications: 'Certificaciones',
+  skills: 'Competencias / Idiomas',
+  awards: 'Premios / Reconocimientos',
+  societies: 'Sociedades científicas',
+  projects: 'Proyectos',
+  other: 'Otros'
+};
+
+function renderSections() {
+  const container = document.getElementById('sectionsContainer');
+  if (cvSections.length === 0) {
+    container.innerHTML = `<div class="card"><div style="text-align:center;padding:32px;color:var(--gray)">
+      <svg width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" style="margin-bottom:8px"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>
+      <p>No hay secciones aún. Sube documentos o añade secciones manualmente.</p>
+    </div></div>`;
+    return;
+  }
+
+  // Group by type
+  const grouped = {};
+  cvSections.forEach((s, i) => {
+    if (!grouped[s.type]) grouped[s.type] = [];
+    grouped[s.type].push({ ...s, _index: i });
+  });
+
+  let html = '';
+  Object.keys(grouped).forEach(type => {
+    html += `<div class="card">
+      <div class="card-header">
+        <span class="card-title">${SECTION_LABELS[type] || type}</span>
+        <span style="font-size:.75rem;color:var(--gray2)">${grouped[type].length} elemento(s)</span>
+      </div>
+      <div class="section-list">`;
+    grouped[type].forEach(item => {
+      const dates = [item.dateStart, item.dateEnd].filter(Boolean).join(' – ');
+      html += `<div class="section-item">
+        <div class="section-content">
+          <div class="section-title">${escapeHtml(item.title)}</div>
+          <div class="section-meta">${escapeHtml(item.place)}${dates ? ' · ' + escapeHtml(dates) : ''}</div>
+          ${item.description ? `<div class="section-desc">${escapeHtml(item.description)}</div>` : ''}
+        </div>
+        <div class="section-actions">
+          <button class="btn-icon" onclick="editSection(${item._index})" title="Editar"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></button>
+          <button class="btn-icon" onclick="deleteSection(${item._index})" title="Eliminar" style="color:var(--red)"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6m3 0V4a2 2 0 012-2h4a2 2 0 012 2v2"/></svg></button>
+        </div>
+      </div>`;
+    });
+    html += '</div></div>';
+  });
+
+  container.innerHTML = html;
+}
+
+function addSectionManual() {
+  editingIndex = -1;
+  document.getElementById('sectionModalTitle').textContent = 'Añadir sección';
+  document.getElementById('saveSectionBtn').textContent = 'Añadir';
+  document.getElementById('sectionType').value = 'education';
+  document.getElementById('sectionItemTitle').value = '';
+  document.getElementById('sectionItemPlace').value = '';
+  document.getElementById('sectionItemDateStart').value = '';
+  document.getElementById('sectionItemDateEnd').value = '';
+  document.getElementById('sectionItemDesc').value = '';
+  document.getElementById('sectionModal').classList.add('show');
+}
+
+function editSection(idx) {
+  editingIndex = idx;
+  const s = cvSections[idx];
+  document.getElementById('sectionModalTitle').textContent = 'Editar sección';
+  document.getElementById('saveSectionBtn').textContent = 'Guardar';
+  document.getElementById('sectionType').value = s.type;
+  document.getElementById('sectionItemTitle').value = s.title;
+  document.getElementById('sectionItemPlace').value = s.place || '';
+  document.getElementById('sectionItemDateStart').value = s.dateStart || '';
+  document.getElementById('sectionItemDateEnd').value = s.dateEnd || '';
+  document.getElementById('sectionItemDesc').value = s.description || '';
+  document.getElementById('sectionModal').classList.add('show');
+}
+
+function closeSectionModal() { document.getElementById('sectionModal').classList.remove('show'); }
+
+function saveSectionItem() {
+  const item = {
+    type: document.getElementById('sectionType').value,
+    title: document.getElementById('sectionItemTitle').value.trim(),
+    place: document.getElementById('sectionItemPlace').value.trim(),
+    dateStart: document.getElementById('sectionItemDateStart').value.trim(),
+    dateEnd: document.getElementById('sectionItemDateEnd').value.trim(),
+    description: document.getElementById('sectionItemDesc').value.trim()
+  };
+  if (!item.title) { showToast('El título es obligatorio', 'error'); return; }
+  
+  if (editingIndex >= 0) {
+    cvSections[editingIndex] = item;
+    showToast('Sección actualizada', 'success');
+  } else {
+    cvSections.push(item);
+    showToast('Sección añadida', 'success');
+  }
+  closeSectionModal();
+  renderSections();
+  saveData();
+}
+
+function deleteSection(idx) {
+  if (confirm('¿Eliminar esta sección?')) {
+    cvSections.splice(idx, 1);
+    renderSections();
+    saveData();
+    showToast('Sección eliminada', 'info');
+  }
+}
+
+// ==================== TEMPLATES ====================
+const TEMPLATES = [
+  { id: 'professional', name: 'Profesional', desc: 'Elegante y formal, ideal para sanitarios', badge: 'Recomendado' },
+  { id: 'academic', name: 'Académico', desc: 'Orientado a investigadores y docentes' },
+  { id: 'modern', name: 'Moderno', desc: 'Diseño actual con columnas laterales' },
+  { id: 'minimal', name: 'Minimalista', desc: 'Limpio y sin distracciones' },
+  { id: 'europass', name: 'Europass', desc: 'Formato europeo estandarizado' },
+  { id: 'clinical', name: 'Clínico', desc: 'Especializado para facultativos SSPA' }
+];
+
+function renderTemplates() {
+  const grid = document.getElementById('templatesGrid');
+  grid.innerHTML = TEMPLATES.map(t => {
+    const sel = selectedTemplate === t.id ? 'selected' : '';
+    return `<div class="template-card ${sel}" onclick="selectTemplate('${t.id}')">
+      <div class="template-preview" id="tpl-${t.id}">
+        ${t.badge ? `<span class="template-badge">${t.badge}</span>` : ''}
+        ${getTemplateThumbnail(t.id)}
+      </div>
+      <div class="template-name">${t.name}</div>
+      <div class="template-desc">${t.desc}</div>
+    </div>`;
+  }).join('');
+}
+
+function getTemplateThumbnail(id) {
+  const c = document.getElementById('templateColor')?.value || '#2196F3';
+  const thumbs = {
+    professional: `<svg width="100" height="130" viewBox="0 0 100 130"><rect width="100" height="130" fill="#f8f9fa"/><rect y="0" width="100" height="28" fill="${c}"/><rect x="8" y="36" width="50" height="4" rx="2" fill="#333"/><rect x="8" y="44" width="30" height="3" rx="1.5" fill="#999"/><rect x="8" y="56" width="84" height="2" rx="1" fill="#eee"/><rect x="8" y="64" width="70" height="2" rx="1" fill="#ddd"/><rect x="8" y="70" width="60" height="2" rx="1" fill="#ddd"/><rect x="8" y="82" width="40" height="3" rx="1.5" fill="${c}"/><rect x="8" y="90" width="84" height="2" rx="1" fill="#ddd"/><rect x="8" y="96" width="70" height="2" rx="1" fill="#ddd"/><rect x="8" y="108" width="40" height="3" rx="1.5" fill="${c}"/><rect x="8" y="116" width="84" height="2" rx="1" fill="#ddd"/></svg>`,
+    academic: `<svg width="100" height="130" viewBox="0 0 100 130"><rect width="100" height="130" fill="#f8f9fa"/><rect x="8" y="8" width="50" height="5" rx="2" fill="#333"/><rect x="8" y="16" width="30" height="3" rx="1.5" fill="#666"/><line x1="8" y1="26" x2="92" y2="26" stroke="#333" stroke-width="1.5"/><rect x="8" y="34" width="35" height="3" rx="1.5" fill="${c}"/><rect x="8" y="42" width="84" height="2" rx="1" fill="#ddd"/><rect x="8" y="48" width="70" height="2" rx="1" fill="#ddd"/><rect x="8" y="60" width="35" height="3" rx="1.5" fill="${c}"/><rect x="8" y="68" width="84" height="2" rx="1" fill="#ddd"/><rect x="8" y="74" width="60" height="2" rx="1" fill="#ddd"/><rect x="8" y="86" width="35" height="3" rx="1.5" fill="${c}"/><rect x="8" y="94" width="84" height="2" rx="1" fill="#ddd"/><rect x="8" y="100" width="75" height="2" rx="1" fill="#ddd"/></svg>`,
+    modern: `<svg width="100" height="130" viewBox="0 0 100 130"><rect width="100" height="130" fill="#f8f9fa"/><rect width="32" height="130" fill="${c}"/><circle cx="16" cy="20" r="8" fill="rgba(255,255,255,.3)"/><rect x="6" y="34" width="20" height="2" rx="1" fill="rgba(255,255,255,.8)"/><rect x="6" y="40" width="18" height="1.5" rx=".75" fill="rgba(255,255,255,.5)"/><rect x="6" y="55" width="14" height="2" rx="1" fill="rgba(255,255,255,.6)"/><rect x="6" y="61" width="20" height="1.5" rx=".75" fill="rgba(255,255,255,.4)"/><rect x="40" y="10" width="50" height="4" rx="2" fill="#333"/><rect x="40" y="18" width="30" height="3" rx="1.5" fill="#999"/><rect x="40" y="30" width="50" height="2" rx="1" fill="#ddd"/><rect x="40" y="36" width="40" height="2" rx="1" fill="#ddd"/><rect x="40" y="50" width="30" height="3" rx="1.5" fill="${c}"/><rect x="40" y="58" width="50" height="2" rx="1" fill="#ddd"/></svg>`,
+    minimal: `<svg width="100" height="130" viewBox="0 0 100 130"><rect width="100" height="130" fill="#fff"/><rect x="16" y="16" width="50" height="5" rx="2" fill="#222"/><rect x="16" y="26" width="30" height="3" rx="1.5" fill="#aaa"/><rect x="16" y="42" width="68" height="1" fill="#eee"/><rect x="16" y="52" width="25" height="3" rx="1.5" fill="#444"/><rect x="16" y="60" width="68" height="1.5" rx=".75" fill="#ccc"/><rect x="16" y="66" width="55" height="1.5" rx=".75" fill="#ccc"/><rect x="16" y="80" width="25" height="3" rx="1.5" fill="#444"/><rect x="16" y="88" width="68" height="1.5" rx=".75" fill="#ccc"/><rect x="16" y="94" width="60" height="1.5" rx=".75" fill="#ccc"/></svg>`,
+    europass: `<svg width="100" height="130" viewBox="0 0 100 130"><rect width="100" height="130" fill="#f8f9fa"/><rect x="4" y="4" width="92" height="14" fill="#003399"/><text x="50" y="14" text-anchor="middle" fill="white" font-size="7" font-family="sans-serif">Europass CV</text><rect x="4" y="24" width="25" height="2" rx="1" fill="#999"/><rect x="34" y="24" width="50" height="2" rx="1" fill="#333"/><rect x="4" y="32" width="25" height="2" rx="1" fill="#999"/><rect x="34" y="32" width="40" height="2" rx="1" fill="#333"/><line x1="4" y1="42" x2="96" y2="42" stroke="#003399" stroke-width=".5"/><rect x="4" y="48" width="25" height="2" rx="1" fill="#003399"/><rect x="34" y="48" width="60" height="2" rx="1" fill="#ddd"/><rect x="34" y="54" width="50" height="2" rx="1" fill="#ddd"/><line x1="4" y1="64" x2="96" y2="64" stroke="#003399" stroke-width=".5"/><rect x="4" y="70" width="25" height="2" rx="1" fill="#003399"/><rect x="34" y="70" width="60" height="2" rx="1" fill="#ddd"/></svg>`,
+    clinical: `<svg width="100" height="130" viewBox="0 0 100 130"><rect width="100" height="130" fill="#f8f9fa"/><rect y="0" width="100" height="3" fill="${c}"/><rect x="8" y="10" width="45" height="5" rx="2" fill="#333"/><rect x="8" y="18" width="30" height="3" rx="1.5" fill="${c}"/><rect x="8" y="24" width="20" height="2" rx="1" fill="#999"/><rect x="8" y="36" width="84" height="1" fill="${c}" opacity=".3"/><rect x="8" y="44" width="30" height="3" rx="1.5" fill="${c}"/><rect x="8" y="52" width="84" height="2" rx="1" fill="#ddd"/><rect x="8" y="58" width="70" height="2" rx="1" fill="#ddd"/><rect x="12" y="68" width="4" height="4" rx="2" fill="${c}"/><rect x="20" y="69" width="60" height="2" rx="1" fill="#ddd"/><rect x="12" y="76" width="4" height="4" rx="2" fill="${c}"/><rect x="20" y="77" width="50" height="2" rx="1" fill="#ddd"/><rect x="8" y="90" width="84" height="1" fill="${c}" opacity=".3"/><rect x="8" y="98" width="30" height="3" rx="1.5" fill="${c}"/><rect x="8" y="106" width="84" height="2" rx="1" fill="#ddd"/></svg>`
+  };
+  return thumbs[id] || thumbs.professional;
+}
+
+function selectTemplate(id) {
+  selectedTemplate = id;
+  renderTemplates();
+  saveData();
+}
+
+document.getElementById('templateColor').addEventListener('input', debounce(() => { renderTemplates(); }, 200));
+
+// ==================== PREVIEW ====================
+function renderPreview() {
+  const frame = document.getElementById('previewFrame');
+  const name = document.getElementById('cvName').value || 'Nombre Apellidos';
+  const title = document.getElementById('cvTitle').value || '';
+  const email = document.getElementById('cvEmail').value || '';
+  const phone = document.getElementById('cvPhone').value || '';
+  const address = document.getElementById('cvAddress').value || '';
+  const license = document.getElementById('cvLicense').value || '';
+  const orcid = document.getElementById('cvOrcid').value || '';
+  const linkedin = document.getElementById('cvLinkedin').value || '';
+  const summary = document.getElementById('cvSummary').value || '';
+  const color = document.getElementById('templateColor').value || '#2196F3';
+  const showPhoto = document.getElementById('includePhoto').value === 'yes' && photoData;
+  const fSize = { small: '10px', medium: '11px', large: '12px' }[document.getElementById('fontSize').value];
+
+  // Group sections
+  const grouped = {};
+  cvSections.forEach(s => {
+    if (!grouped[s.type]) grouped[s.type] = [];
+    grouped[s.type].push(s);
+  });
+
+  const contactParts = [email, phone, address, license ? `Col. ${license}` : '', orcid ? `ORCID: ${orcid}` : ''].filter(Boolean);
+
+  let sectionsHtml = '';
+  const sectionOrder = ['experience','education','research','training','teaching','congresses','certifications','skills','awards','societies','projects','other'];
+  
+  sectionOrder.forEach(type => {
+    if (!grouped[type] || grouped[type].length === 0) return;
+    const label = SECTION_LABELS[type];
+    sectionsHtml += `<div class="cv-section" style="margin-bottom:16px">
+      <h3 style="color:${color};font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;border-bottom:2px solid ${color};padding-bottom:4px;margin-bottom:10px">${label}</h3>`;
+    grouped[type].forEach(item => {
+      const dates = [item.dateStart, item.dateEnd].filter(Boolean).join(' – ');
+      sectionsHtml += `<div style="margin-bottom:8px">
+        <div style="display:flex;justify-content:space-between;align-items:baseline">
+          <strong style="font-size:${fSize}">${escapeHtml(item.title)}</strong>
+          ${dates ? `<span style="font-size:9px;color:#888;white-space:nowrap;margin-left:8px">${escapeHtml(dates)}</span>` : ''}
+        </div>
+        ${item.place ? `<div style="font-size:10px;color:#666;font-style:italic">${escapeHtml(item.place)}</div>` : ''}
+        ${item.description ? `<div style="font-size:${fSize};color:#444;margin-top:2px;white-space:pre-wrap">${escapeHtml(item.description)}</div>` : ''}
+      </div>`;
+    });
+    sectionsHtml += '</div>';
+  });
+
+  // Render based on template
+  if (selectedTemplate === 'modern') {
+    frame.innerHTML = `<div style="display:flex;font-size:${fSize};min-height:500px">
+      <div style="width:200px;background:${color};color:white;padding:24px 16px;flex-shrink:0;border-radius:4px 0 0 4px">
+        ${showPhoto ? `<img src="${photoData}" style="width:80px;height:100px;object-fit:cover;border-radius:4px;margin-bottom:12px;display:block;margin-left:auto;margin-right:auto">` : ''}
+        <h2 style="font-size:16px;font-weight:700;margin-bottom:4px;text-align:center">${escapeHtml(name)}</h2>
+        ${title ? `<p style="font-size:10px;text-align:center;opacity:.85;margin-bottom:16px">${escapeHtml(title)}</p>` : ''}
+        <div style="font-size:9px;opacity:.9">
+          <p style="font-weight:600;text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px;border-bottom:1px solid rgba(255,255,255,.3);padding-bottom:4px">Contacto</p>
+          ${contactParts.map(c => `<p style="margin-bottom:4px">${escapeHtml(c)}</p>`).join('')}
+          ${linkedin ? `<p style="margin-bottom:4px;word-break:break-all">${escapeHtml(linkedin)}</p>` : ''}
+        </div>
+      </div>
+      <div style="flex:1;padding:24px">
+        ${summary ? `<p style="font-size:${fSize};color:#555;margin-bottom:16px;line-height:1.5">${escapeHtml(summary)}</p>` : ''}
+        ${sectionsHtml}
+      </div>
+    </div>`;
+  } else if (selectedTemplate === 'europass') {
+    frame.innerHTML = `<div style="font-size:${fSize}">
+      <div style="background:#003399;color:white;padding:12px 20px;margin:-32px -32px 20px;display:flex;justify-content:space-between;align-items:center">
+        <strong style="font-size:14px">Europass – Curriculum Vitae</strong>
+        <span style="font-size:9px;opacity:.7">Formato europeo</span>
+      </div>
+      <div style="display:flex;gap:20px;margin-bottom:20px">
+        ${showPhoto ? `<img src="${photoData}" style="width:80px;height:100px;object-fit:cover;border-radius:2px;flex-shrink:0">` : ''}
+        <div>
+          <h2 style="font-size:18px;font-weight:700;color:#003399;margin-bottom:4px">${escapeHtml(name)}</h2>
+          ${title ? `<p style="font-size:12px;color:#666">${escapeHtml(title)}</p>` : ''}
+          <table style="font-size:10px;margin-top:8px;border-collapse:collapse">
+            ${contactParts.map(c => `<tr><td style="padding:2px 8px 2px 0;color:#003399;font-weight:600">·</td><td style="padding:2px 0">${escapeHtml(c)}</td></tr>`).join('')}
+          </table>
+        </div>
+      </div>
+      ${summary ? `<div style="margin-bottom:16px"><h3 style="color:#003399;font-size:12px;border-bottom:1px solid #003399;padding-bottom:3px;margin-bottom:6px">Perfil profesional</h3><p style="font-size:${fSize};color:#444">${escapeHtml(summary)}</p></div>` : ''}
+      ${sectionsHtml.replace(new RegExp(color, 'g'), '#003399')}
+    </div>`;
+  } else if (selectedTemplate === 'minimal') {
+    frame.innerHTML = `<div style="font-size:${fSize};max-width:600px;margin:0 auto">
+      <div style="text-align:center;margin-bottom:20px">
+        ${showPhoto ? `<img src="${photoData}" style="width:70px;height:88px;object-fit:cover;border-radius:50%;margin-bottom:8px">` : ''}
+        <h2 style="font-size:20px;font-weight:300;color:#222;margin-bottom:2px">${escapeHtml(name)}</h2>
+        ${title ? `<p style="font-size:11px;color:#888">${escapeHtml(title)}</p>` : ''}
+        <p style="font-size:9px;color:#aaa;margin-top:6px">${contactParts.join(' · ')}</p>
+      </div>
+      <hr style="border:none;border-top:1px solid #eee;margin-bottom:16px">
+      ${summary ? `<p style="font-size:${fSize};color:#666;text-align:center;margin-bottom:16px;font-style:italic">${escapeHtml(summary)}</p>` : ''}
+      ${sectionsHtml.replace(new RegExp(`color:${color}`, 'g'), 'color:#333').replace(new RegExp(`2px solid ${color}`, 'g'), '1px solid #ddd')}
+    </div>`;
+  } else {
+    // professional, academic, clinical
+    const headerBg = selectedTemplate === 'professional' ? `background:${color};color:white;padding:24px;margin:-32px -32px 20px;` :
+                     selectedTemplate === 'clinical' ? `border-top:4px solid ${color};padding:16px 0 16px;margin-bottom:16px;` :
+                     `border-bottom:2px solid #333;padding-bottom:12px;margin-bottom:16px;`;
+    const nameColor = selectedTemplate === 'professional' ? 'white' : '#222';
+    const subtColor = selectedTemplate === 'professional' ? 'rgba(255,255,255,.85)' : '#666';
+    const contColor = selectedTemplate === 'professional' ? 'rgba(255,255,255,.75)' : '#888';
+    
+    frame.innerHTML = `<div style="font-size:${fSize}">
+      <div style="${headerBg}">
+        <div style="display:flex;align-items:center;gap:16px">
+          ${showPhoto ? `<img src="${photoData}" style="width:80px;height:100px;object-fit:cover;border-radius:4px;flex-shrink:0;${selectedTemplate === 'professional' ? 'border:2px solid rgba(255,255,255,.3)' : 'border:1px solid #ddd'}">` : ''}
+          <div>
+            <h2 style="font-size:20px;font-weight:700;color:${nameColor};margin-bottom:2px">${escapeHtml(name)}</h2>
+            ${title ? `<p style="font-size:12px;color:${subtColor}">${escapeHtml(title)}</p>` : ''}
+            <p style="font-size:9px;color:${contColor};margin-top:6px">${contactParts.join(' · ')}</p>
+            ${linkedin ? `<p style="font-size:9px;color:${contColor};margin-top:2px">${escapeHtml(linkedin)}</p>` : ''}
+          </div>
+        </div>
+      </div>
+      ${summary ? `<p style="font-size:${fSize};color:#555;margin-bottom:16px;line-height:1.5;${selectedTemplate === 'academic' ? 'font-style:italic' : ''}">${escapeHtml(summary)}</p>` : ''}
+      ${sectionsHtml}
+    </div>`;
+  }
+}
+
+// ==================== EXPORT PDF ====================
+async function generatePDF() {
+  renderPreview();
+  const frame = document.getElementById('previewFrame');
+  
+  showToast('Generando PDF...', 'info');
+  
+  try {
+    const canvas = await html2canvas(frame, {
+      scale: 2,
+      useCORS: true,
+      backgroundColor: '#ffffff',
+      logging: false,
+      width: frame.scrollWidth,
+      height: frame.scrollHeight
+    });
+    
+    const { jsPDF } = window.jspdf;
+    const imgWidth = 210; // A4 width in mm
+    const pageHeight = 297; // A4 height in mm
+    const imgHeight = (canvas.height * imgWidth) / canvas.width;
+    
+    const pdf = new jsPDF('p', 'mm', 'a4');
+    let heightLeft = imgHeight;
+    let position = 0;
+    
+    pdf.addImage(canvas.toDataURL('image/jpeg', 0.95), 'JPEG', 0, position, imgWidth, imgHeight);
+    heightLeft -= pageHeight;
+    
+    while (heightLeft > 0) {
+      position = heightLeft - imgHeight;
+      pdf.addPage();
+      pdf.addImage(canvas.toDataURL('image/jpeg', 0.95), 'JPEG', 0, position, imgWidth, imgHeight);
+      heightLeft -= pageHeight;
+    }
+    
+    const fileName = `CV_${(document.getElementById('cvName').value || 'curriculum').replace(/\s+/g, '_')}.pdf`;
+    pdf.save(fileName);
+    showToast('PDF descargado', 'success');
+  } catch(err) {
+    showToast('Error generando PDF: ' + err.message, 'error');
+  }
+}
+
+// ==================== EXPORT ODT (HTML-based) ====================
+function generateODT() {
+  renderPreview();
+  const frame = document.getElementById('previewFrame');
+  
+  const htmlContent = `<!DOCTYPE html>
+<html><head><meta charset="UTF-8"><title>Curriculum Vitae</title>
+<style>body{font-family:'Inter',Calibri,Arial,sans-serif;font-size:11pt;color:#1a1a1a;margin:2cm}</style>
+</head><body>${frame.innerHTML}</body></html>`;
+  
+  const blob = new Blob([htmlContent], { type: 'application/vnd.oasis.opendocument.text' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `CV_${(document.getElementById('cvName').value || 'curriculum').replace(/\s+/g, '_')}.doc`;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+  showToast('Documento descargado (compatible con LibreOffice/Word)', 'success');
+}
+
+// ==================== UTILS ====================
+function escapeHtml(str) {
+  const div = document.createElement('div');
+  div.textContent = str;
+  return div.innerHTML;
+}
+
+function showToast(msg, type = 'info') {
+  const container = document.getElementById('toastContainer');
+  const toast = document.createElement('div');
+  toast.className = `toast toast-${type}`;
+  const icons = {
+    success: '<svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>',
+    error: '<svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>',
+    info: '<svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>'
+  };
+  toast.innerHTML = `${icons[type] || icons.info} ${msg}`;
+  container.appendChild(toast);
+  setTimeout(() => { toast.style.opacity = '0'; toast.style.transform = 'translateY(10px)'; setTimeout(() => toast.remove(), 300); }, 4000);
+}
+
+// ==================== STARTUP ====================
+if (sessionStorage.getItem('cv_auth') === '1') {
+  showApp();
+}
+</script>
+</body>
+</html>
